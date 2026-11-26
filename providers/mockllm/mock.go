@@ -22,5 +22,6 @@ func (m *MockModel) ModelID() string { // this is not a function its a method
 
 func (m *MockModel) Generate(ctx context.Context, req *llm.Request) (*llm.Response, error) {
 	return &llm.Response{
-    Text: m.response,
+		Text: m.response,
 	}, nil
+}
