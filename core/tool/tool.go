@@ -1,5 +1,7 @@
 package tool
 
+import "errors"
+
 type Registry struct {
 	tools map[string]Tool
 }
@@ -10,7 +12,7 @@ func NewRegistry() *Registry{
 	}
 }
 
-unc (r *Registry) Register(t Tool) error {
+func (r *Registry) Register(t Tool) error {
 	if t == nil {
 		return errors.New("tool cannot be nil")
 	}
