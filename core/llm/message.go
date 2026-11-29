@@ -1,5 +1,7 @@
 package llm
 
+import "encoding/json"
+
 type Role string
 
 const (
@@ -11,4 +13,10 @@ const (
 type Message struct {
 	Role    Role   `json:"role"`
 	Content string `json:"content"`
+}
+
+type toolCall struct {
+	ID      string
+	Name    string
+	Argument json.RawMessage
 }
